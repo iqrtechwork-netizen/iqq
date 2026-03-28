@@ -1,0 +1,81 @@
+"""
+Luxury Car Store - Dummy Backend Logic
+Author: Your Name
+Description: Sample Python project for GitHub portfolio
+"""
+
+from dataclasses import dataclass
+from typing import List
+
+
+# ----------------------------
+# Data Models
+# ----------------------------
+
+@dataclass
+class Car:
+    brand: str
+    model: str
+    price: float
+    horsepower: int
+
+    def display_info(self) -> str:
+        return f"{self.brand} {self.model} | ${self.price} | {self.horsepower} HP"
+
+
+# ----------------------------
+# Store Logic
+# ----------------------------
+
+class CarStore:
+    def __init__(self):
+        self.inventory: List[Car] = []
+
+    def add_car(self, car: Car):
+        self.inventory.append(car)
+        print(f"Added: {car.display_info()}")
+
+    def list_cars(self):
+        print("\nAvailable Cars:")
+        for car in self.inventory:
+            print(car.display_info())
+
+    def find_by_brand(self, brand: str) -> List[Car]:
+        return [car for car in self.inventory if car.brand.lower() == brand.lower()]
+
+    def get_affordable_cars(self, max_price: float) -> List[Car]:
+        return [car for car in self.inventory if car.price <= max_price]
+
+
+# ----------------------------
+# Utility Functions
+# ----------------------------
+
+def seed_data(store: CarStore):
+    store.add_car(Car("Ferrari", "SF90 Stradale", 500000, 986))
+    store.add_car(Car("Tesla", "Model S Plaid", 120000, 1020))
+    store.add_car(Car("Lamborghini", "Huracan EVO", 330000, 631))
+    store.add_car(Car("BMW", "M4 Competition", 75000, 503))
+
+
+# ----------------------------
+# Main Program
+# ----------------------------
+
+def main():
+    store = CarStore()
+    seed_data(store)
+
+    store.list_cars()
+
+    print("\n--- Ferrari Cars ---")
+    for car in store.find_by_brand("Ferrari"):
+        print(car.display_info())
+
+    print("\n--- Cars under $100,000 ---")
+    for car in store.get_affordable_cars(100000):
+        print(car.display_info())
+
+
+if __name__ == "__main__":
+    main()
